@@ -1,0 +1,74 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1622 >>
+stream
+BT /F2 16 Tf 40 782 Td (Acme Industrial Supply) Tj ET
+BT /F1 9 Tf 40 764 Td (Av. Fundición 120, Monterrey) Tj ET
+BT /F1 9 Tf 40 750 Td (RFC: AIS-000111) Tj ET
+BT /F2 20 Tf 476.6 782 Td (FACTURA) Tj ET
+BT /F1 9 Tf 360 712 Td (Folio) Tj ET
+BT /F2 9 Tf 514.68 712 Td (FAC-7012) Tj ET
+BT /F1 9 Tf 360 697 Td (Fecha de emisión) Tj ET
+BT /F2 9 Tf 504.6 697 Td (03/11/2026) Tj ET
+BT /F1 9 Tf 360 682 Td (Fecha de vencimiento) Tj ET
+BT /F2 9 Tf 504.6 682 Td (03/12/2026) Tj ET
+BT /F1 9 Tf 360 667 Td (Orden de compra) Tj ET
+BT /F2 9 Tf 519.72 667 Td (PO-1001) Tj ET
+BT /F1 9 Tf 360 652 Td (Moneda) Tj ET
+BT /F2 9 Tf 539.88 652 Td (USD) Tj ET
+BT /F2 9 Tf 40 712 Td (Facturar a) Tj ET
+BT /F1 9 Tf 40 697 Td (Northwind Manufacturing Inc.) Tj ET
+BT /F1 9 Tf 40 684 Td (Accounts Payable) Tj ET
+0.93 g 40 620 515 20 re f 0 g
+BT /F2 9 Tf 46 627 Td (Clave) Tj ET
+BT /F2 9 Tf 130 627 Td (Descripción) Tj ET
+BT /F2 9 Tf 364.8 627 Td (Cant.) Tj ET
+BT /F2 9 Tf 394.4 627 Td (Precio unitario) Tj ET
+BT /F2 9 Tf 514.72 627 Td (Importe) Tj ET
+BT /F1 9 Tf 46 605 Td (NUT-M8) Tj ET
+BT /F1 9 Tf 130 605 Td (Tuerca hexagonal M8) Tj ET
+BT /F1 9 Tf 375.96 605 Td (800) Tj ET
+BT /F1 9 Tf 451.28 605 Td (0.12) Tj ET
+BT /F1 9 Tf 526.6 605 Td (96.00) Tj ET
+0.5 w 40 595 m 555 595 l S
+BT /F1 10 Tf 428.4 577 Td (Subtotal) Tj ET
+BT /F1 10 Tf 524 577 Td (96.00) Tj ET
+BT /F1 10 Tf 454.4 561 Td (IVA) Tj ET
+BT /F1 10 Tf 524 561 Td (15.36) Tj ET
+BT /F2 12 Tf 436.4 543 Td (Total) Tj ET
+BT /F2 12 Tf 509.68 543 Td (111.36) Tj ET
+BT /F2 9 Tf 40 82 Td (Favor de depositar en la cuenta: 000123456789) Tj ET
+BT /F1 8 Tf 40 62 Td (Gracias por su preferencia.) Tj ET
+
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2130
+%%EOF

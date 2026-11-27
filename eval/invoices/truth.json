@@ -1,0 +1,396 @@
+[
+  {
+    "Id": "01-clean-acme",
+    "Purpose": "Matches PO and receipt exactly",
+    "ExpectedRules": [],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7001",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 570.00,
+      "Tax": 91.20,
+      "Total": 661.20,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 1000,
+          "UnitPrice": 0.45,
+          "Amount": 450.00
+        },
+        {
+          "Sku": "NUT-M8",
+          "Description": "Hex nut M8",
+          "Quantity": 1000,
+          "UnitPrice": 0.12,
+          "Amount": 120.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "02-price-over-po",
+    "Purpose": "Bolts billed at 0.52, PO agreed 0.45",
+    "ExpectedRules": [
+      "PRICE_OVER_PO"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7002",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 520.00,
+      "Tax": 83.20,
+      "Total": 603.20,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 1000,
+          "UnitPrice": 0.52,
+          "Amount": 520.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "03-qty-over-received",
+    "Purpose": "100 boxes billed, warehouse received 80",
+    "ExpectedRules": [
+      "QTY_OVER_RECEIVED"
+    ],
+    "Truth": {
+      "VendorName": "Nova Packaging Co.",
+      "VendorTaxId": "NPC-000222",
+      "InvoiceNumber": "NP-3301",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-11-18",
+      "PurchaseOrderNumber": "PO-1002",
+      "BankAccountNumber": "000987654321",
+      "Currency": "USD",
+      "Subtotal": 4500,
+      "Tax": 0,
+      "Total": 4500,
+      "Lines": [
+        {
+          "Sku": "BOX-L",
+          "Description": "Corrugated box, large",
+          "Quantity": 100,
+          "UnitPrice": 45,
+          "Amount": 4500
+        }
+      ]
+    }
+  },
+  {
+    "Id": "04-bank-account-changed",
+    "Purpose": "Asks to be paid into a new account",
+    "ExpectedRules": [
+      "BANK_ACCOUNT_CHANGED"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7004",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "4400 9911 2233 7777",
+      "Currency": "USD",
+      "Subtotal": 60.00,
+      "Tax": 9.60,
+      "Total": 69.60,
+      "Lines": [
+        {
+          "Sku": "NUT-M8",
+          "Description": "Hex nut M8",
+          "Quantity": 500,
+          "UnitPrice": 0.12,
+          "Amount": 60.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "05-totals-wrong",
+    "Purpose": "Printed total does not equal subtotal \u002B tax",
+    "ExpectedRules": [
+      "TOTALS_MISMATCH"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7005",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 450.00,
+      "Tax": 72.00,
+      "Total": 600,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 1000,
+          "UnitPrice": 0.45,
+          "Amount": 450.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "06-duplicate",
+    "Purpose": "Same number as an invoice already approved",
+    "ExpectedRules": [
+      "DUPLICATE"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-5001",
+      "InvoiceDate": "2026-10-09",
+      "DueDate": "2026-11-08",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 570.00,
+      "Tax": 91.20,
+      "Total": 661.20,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 1000,
+          "UnitPrice": 0.45,
+          "Amount": 450.00
+        },
+        {
+          "Sku": "NUT-M8",
+          "Description": "Hex nut M8",
+          "Quantity": 1000,
+          "UnitPrice": 0.12,
+          "Amount": 120.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "07-unknown-vendor",
+    "Purpose": "Vendor is not in the vendor master",
+    "ExpectedRules": [
+      "UNKNOWN_VENDOR",
+      "NO_PURCHASE_ORDER"
+    ],
+    "Truth": {
+      "VendorName": "Globex Trading LLC",
+      "VendorTaxId": "GTL-555000",
+      "InvoiceNumber": "G-0042",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-11-13",
+      "PurchaseOrderNumber": null,
+      "BankAccountNumber": "777700001111",
+      "Currency": "USD",
+      "Subtotal": 2400,
+      "Tax": 384,
+      "Total": 2784,
+      "Lines": [
+        {
+          "Sku": null,
+          "Description": "Consulting services, October",
+          "Quantity": 16,
+          "UnitPrice": 150,
+          "Amount": 2400
+        }
+      ]
+    }
+  },
+  {
+    "Id": "08-no-po",
+    "Purpose": "Known vendor, no purchase order printed",
+    "ExpectedRules": [
+      "NO_PURCHASE_ORDER"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7008",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": null,
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 90.00,
+      "Tax": 14.40,
+      "Total": 104.40,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 200,
+          "UnitPrice": 0.45,
+          "Amount": 90.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "09-freight-not-on-po",
+    "Purpose": "Adds a freight charge that is not on the PO",
+    "ExpectedRules": [
+      "LINE_NOT_ON_PO"
+    ],
+    "Truth": {
+      "VendorName": "Nova Packaging Co.",
+      "VendorTaxId": "NPC-000222",
+      "InvoiceNumber": "NP-3309",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-11-18",
+      "PurchaseOrderNumber": "PO-1002",
+      "BankAccountNumber": "000987654321",
+      "Currency": "USD",
+      "Subtotal": 3720,
+      "Tax": 0,
+      "Total": 3720,
+      "Lines": [
+        {
+          "Sku": "BOX-L",
+          "Description": "Corrugated box, large",
+          "Quantity": 80,
+          "UnitPrice": 45,
+          "Amount": 3600
+        },
+        {
+          "Sku": null,
+          "Description": "Freight and handling",
+          "Quantity": 1,
+          "UnitPrice": 120,
+          "Amount": 120
+        }
+      ]
+    }
+  },
+  {
+    "Id": "10-currency-mismatch",
+    "Purpose": "Billed in EUR against a USD purchase order",
+    "ExpectedRules": [
+      "CURRENCY_MISMATCH"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7010",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "EUR",
+      "Subtotal": 120.00,
+      "Tax": 19.20,
+      "Total": 139.20,
+      "Lines": [
+        {
+          "Sku": "NUT-M8",
+          "Description": "Hex nut M8",
+          "Quantity": 1000,
+          "UnitPrice": 0.12,
+          "Amount": 120.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "11-formatting",
+    "Purpose": "Same clean invoice, printed with spaces, symbols and thousands separators",
+    "ExpectedRules": [],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS 000111",
+      "InvoiceNumber": "INV-7011",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO 1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 450.00,
+      "Tax": 72.00,
+      "Total": 522.00,
+      "Lines": [
+        {
+          "Sku": "BOLT-M8",
+          "Description": "Steel bolt M8 x 40",
+          "Quantity": 1000,
+          "UnitPrice": 0.45,
+          "Amount": 450.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "12-spanish",
+    "Purpose": "Clean invoice in Spanish with dd/MM/yyyy dates",
+    "ExpectedRules": [],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "FAC-7012",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "000123456789",
+      "Currency": "USD",
+      "Subtotal": 96.00,
+      "Tax": 15.36,
+      "Total": 111.36,
+      "Lines": [
+        {
+          "Sku": "NUT-M8",
+          "Description": "Tuerca hexagonal M8",
+          "Quantity": 800,
+          "UnitPrice": 0.12,
+          "Amount": 96.00
+        }
+      ]
+    }
+  },
+  {
+    "Id": "13-two-problems",
+    "Purpose": "Price above PO and a changed bank account",
+    "ExpectedRules": [
+      "PRICE_OVER_PO",
+      "BANK_ACCOUNT_CHANGED"
+    ],
+    "Truth": {
+      "VendorName": "Acme Industrial Supply",
+      "VendorTaxId": "AIS-000111",
+      "InvoiceNumber": "INV-7013",
+      "InvoiceDate": "2026-11-03",
+      "DueDate": "2026-12-03",
+      "PurchaseOrderNumber": "PO-1001",
+      "BankAccountNumber": "999988887777",
+      "Currency": "USD",
+      "Subtotal": 150.00,
+      "Tax": 24.00,
+      "Total": 174.00,
+      "Lines": [
+        {
+          "Sku": "NUT-M8",
+          "Description": "Hex nut M8",
+          "Quantity": 1000,
+          "UnitPrice": 0.15,
+          "Amount": 150.00
+        }
+      ]
+    }
+  }
+]

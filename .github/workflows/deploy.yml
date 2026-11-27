@@ -1,0 +1,46 @@
+name: Deploy to Azure
+
+# Manual for now: run it from the Actions tab once the Azure resources exist (infra/main.bicep).
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC login to Azure, no stored credentials
+  contents: read
+
+env:
+  IMAGE: ${{ vars.ACR_NAME }}.azurecr.io/apguard
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and push image
+        run: |
+          az acr login --name "${{ vars.ACR_NAME }}"
+          docker build -t "$IMAGE:${{ github.sha }}" .
+          docker push "$IMAGE:${{ github.sha }}"
+
+      - name: Point the web app at the new image
+        run: |
+          az webapp config container set \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ vars.WEBAPP_NAME }}" \
+            --container-image-name "$IMAGE:${{ github.sha }}"
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS "https://${{ vars.WEBAPP_NAME }}.azurewebsites.net/health" && exit 0
+            sleep 10
+          done
+          exit 1

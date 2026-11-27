@@ -1,0 +1,15 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: apguard-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      # Local development password only. Matches appsettings.json.
+      MSSQL_SA_PASSWORD: "ApGuard_Dev_2026!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - apguard-sql:/var/opt/mssql
+
+volumes:
+  apguard-sql:

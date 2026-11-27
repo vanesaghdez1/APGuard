@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/node_modules/
+web/dist/
+**/uploads/
+**/exports/
+eval/
+tests/
+tools/
+.git/
+.vs/
+.vscode/
+.env

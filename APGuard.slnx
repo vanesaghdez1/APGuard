@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/APGuard.Api/APGuard.Api.csproj" />
+    <Project Path="src/APGuard.Core/APGuard.Core.csproj" />
+    <Project Path="src/APGuard.Infrastructure/APGuard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/APGuard.Eval/APGuard.Eval.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/APGuard.Tests/APGuard.Tests.csproj" />
+  </Folder>
+</Solution>
